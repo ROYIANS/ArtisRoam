@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>游艺 · 微光班级系统</title>
+<title>游艺 · 班级助手系统</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=ZCOOL+XiaoWei&family=Noto+Serif+SC:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -627,14 +627,14 @@ body {
       <svg class="nav-ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4">
         <circle cx="10" cy="7" r="3"/><path d="M4 17c0-3 2.7-5.5 6-5.5s6 2.5 6 5.5"/>
       </svg>
-      灯芯录
+      同学录
       <span class="nav-badge">42</span>
     </div>
     <div class="nav-item" data-tab="awards" onclick="go('awards',this)">
       <svg class="nav-ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4">
         <path d="M10 2l2.4 4.9 5.4.8-3.9 3.8.9 5.4L10 14.4l-4.8 2.5.9-5.4L2.2 7.7l5.4-.8z"/>
       </svg>
-      光笺坊
+      星卡坊
     </div>
 
     <div class="nav-label" style="margin-top:6px">课 堂</div>
@@ -643,7 +643,7 @@ body {
         <rect x="2" y="2" width="6" height="6" rx="1"/><rect x="12" y="2" width="6" height="6" rx="1"/>
         <rect x="12" y="12" width="6" height="6" rx="1"/><rect x="2" y="12" width="6" height="6" rx="1"/>
       </svg>
-      光器箱
+      工具箱
     </div>
     <div class="nav-item" data-tab="chat" onclick="go('chat',this)">
       <svg class="nav-ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4">
@@ -657,7 +657,7 @@ body {
     <div class="user-ava">林</div>
     <div class="user-info">
       <div class="user-name">林老师</div>
-      <div class="user-badge"><div class="pulse-dot"></div>执灯人</div>
+      <div class="user-badge"><div class="pulse-dot"></div>烛火</div>
     </div>
   </div>
 </aside>
@@ -702,7 +702,7 @@ body {
         </div>
         <div class="xunxun-body">
           <div class="xunxun-label">循循 · 今日问候</div>
-          <div class="xunxun-msg">下午好，林老师。三年二班本月已积累 <strong>1,284 枚星芒</strong>，小暖已升至第二阶段「微光」。期末将近，<strong>循循评语工坊</strong>已就绪，随时可为你生成个性化光笺文案。</div>
+          <div class="xunxun-msg">下午好，林老师。三年二班本月已积累 <strong>1,284 枚星芒</strong>，星宝已升至第二阶段「微光」。期末将近，<strong>循循评语工坊</strong>已就绪，随时可为你生成个性化星卡文案。</div>
         </div>
         <div class="xunxun-cta">
           <button class="btn-prime" onclick="go('chat', document.querySelector('[data-tab=chat]'))">与循循对话</button>
@@ -712,7 +712,7 @@ body {
       <div class="stats-row">
         <div class="stat-card">
           <div class="corner" style="background:var(--gold)"></div>
-          <div class="stat-lbl">灯 芯 总 数</div>
+          <div class="stat-lbl">同 学 总 数</div>
           <div class="stat-val">42<span>人</span></div>
           <div class="stat-hint">↗ 三年二班</div>
         </div>
@@ -724,7 +724,7 @@ body {
         </div>
         <div class="stat-card">
           <div class="corner" style="background:var(--sage)"></div>
-          <div class="stat-lbl">累 计 光 笺</div>
+          <div class="stat-lbl">累 计 星 卡</div>
           <div class="stat-val">67<span>张</span></div>
           <div class="stat-hint">本学期颁出</div>
         </div>
@@ -758,24 +758,24 @@ body {
               </svg>
             </div>
           </div>
-          <div class="pet-name">小暖</div>
-          <div class="pet-stage">暖灵 · 第二阶「微光」</div>
+          <div class="pet-name">星宝</div>
+          <div class="pet-stage">星宝 · 第二阶「微光」</div>
           <div class="xp-bar"><div class="xp-fill"></div></div>
           <div class="xp-text">680 / 1000 星芒 &nbsp;·&nbsp; 距「晨曦」阶段还差 320 枚</div>
         </div>
 
         <div class="feed-card">
           <div class="feed-header">
-            <div class="card-lbl" style="margin:0">近 期 光 迹</div>
+            <div class="card-lbl" style="margin:0">近 期 足 迹</div>
             <div class="feed-more">查看全部 →</div>
           </div>
           <div>
             <div class="feed-item"><div class="feed-dot dot-g"></div><div class="feed-txt"><span class="feed-em">王晓明</span> 因「课堂积极发言」获得 <span class="feed-strong">+5 星芒</span></div><div class="feed-time">10分钟前</div></div>
             <div class="feed-item"><div class="feed-dot dot-s"></div><div class="feed-txt"><span class="feed-em">第三组</span> 完成小组挑战，共获 <span class="feed-strong">+20 星芒</span></div><div class="feed-time">32分钟前</div></div>
-            <div class="feed-item"><div class="feed-dot dot-g"></div><div class="feed-txt"><span class="feed-em">陈雨桐</span> 获颁「进步之光」光笺一张 ✨</div><div class="feed-time">昨天</div></div>
-            <div class="feed-item"><div class="feed-dot dot-r"></div><div class="feed-txt"><span class="feed-em">小暖</span> 完成进化，升至「微光」阶段 🌟</div><div class="feed-time">昨天</div></div>
+            <div class="feed-item"><div class="feed-dot dot-g"></div><div class="feed-txt"><span class="feed-em">陈雨桐</span> 获颁「进步之光」星卡一张 ✨</div><div class="feed-time">昨天</div></div>
+            <div class="feed-item"><div class="feed-dot dot-r"></div><div class="feed-txt"><span class="feed-em">星宝</span> 完成进化，升至「微光」阶段 🌟</div><div class="feed-time">昨天</div></div>
             <div class="feed-item"><div class="feed-dot dot-g"></div><div class="feed-txt"><span class="feed-em">李思远</span> 因「帮助同学」获得 <span class="feed-strong">+3 星芒</span></div><div class="feed-time">2天前</div></div>
-            <div class="feed-item"><div class="feed-dot dot-l"></div><div class="feed-txt">循循生成本月<span class="feed-em">「班级光迹月报」</span>，已可查看</div><div class="feed-time">3天前</div></div>
+            <div class="feed-item"><div class="feed-dot dot-l"></div><div class="feed-txt">循循生成本月<span class="feed-em">「班级成长月报」</span>，已可查看</div><div class="feed-time">3天前</div></div>
           </div>
         </div>
       </div>
@@ -784,9 +784,9 @@ body {
     <!-- ===== STUDENTS ===== -->
     <div class="panel" id="p-students">
       <div class="sec-bar">
-        <input class="search-input" placeholder="🔍 寻找灯芯…" oninput="filterStudents(this.value)"/>
+        <input class="search-input" placeholder="🔍 寻找同学…" oninput="filterStudents(this.value)"/>
         <div style="display:flex;gap:9px">
-          <button class="btn-ghost">分燃成组</button>
+          <button class="btn-ghost">随机分组</button>
           <button class="btn-prime" onclick="quickPoints()">✦ 赐予星芒</button>
         </div>
       </div>
@@ -796,7 +796,7 @@ body {
     <!-- ===== AWARDS ===== -->
     <div class="panel" id="p-awards">
       <div class="cat-row">
-        <button class="cat-btn on">全部光笺</button>
+        <button class="cat-btn on">全部星卡</button>
         <button class="cat-btn" onclick="catClick(this)">学业之光</button>
         <button class="cat-btn" onclick="catClick(this)">品德之光</button>
         <button class="cat-btn" onclick="catClick(this)">进步之光</button>
@@ -812,7 +812,7 @@ body {
         <div class="tool-card" onclick="open_modal('starfall')">
           <div class="tool-ico" style="background:rgba(196,136,62,0.1)">⭐</div>
           <div class="tool-name">星落点名</div>
-          <div class="tool-desc">随机从灯芯录中唤起一位同学，可设置权重，让每一颗星都有机会发光。</div>
+          <div class="tool-desc">随机从同学录中唤起一位同学，可设置权重，让每一位同学都有机会。</div>
         </div>
         <div class="tool-card" onclick="open_modal('timer')">
           <div class="tool-ico" style="background:rgba(122,158,126,0.1)">⏳</div>
@@ -826,7 +826,7 @@ body {
         </div>
         <div class="tool-card">
           <div class="tool-ico" style="background:rgba(155,139,196,0.1)">🎲</div>
-          <div class="tool-name">分燃成组</div>
+          <div class="tool-name">随机分组</div>
           <div class="tool-desc">按人数、性别均衡、星芒层级等多种条件随机分组，可视化结果，支持重抽。</div>
         </div>
       </div>
@@ -846,13 +846,13 @@ body {
                 <path d="M31 33 Q34 30 37 33" stroke="#3D2417" stroke-width="2" stroke-linecap="round" fill="none"/>
               </svg>
             </div>
-            <div class="msg-bub">你好，林老师。我是循循——循循然善诱人，愿为你分担班级的大小事。<br><br>你可以让我帮你 <strong>生成期末评语</strong>、<strong>设计课堂活动</strong>，或者 <strong>整理本月的班级光迹月报</strong>。有什么需要，告诉我就好。</div>
+            <div class="msg-bub">你好，林老师。我是循循——循循然善诱人，愿为你分担班级的大小事。<br><br>你可以让我帮你 <strong>生成期末评语</strong>、<strong>设计课堂活动</strong>，或者 <strong>整理本月的班级成长月报</strong>。有什么需要，告诉我就好。</div>
           </div>
         </div>
         <div class="chat-suggestions">
           <button class="sug-btn" onclick="suggest('帮我生成期末评语')">✏️ 期末评语</button>
           <button class="sug-btn" onclick="suggest('设计一个5分钟课堂游戏')">🎮 课堂游戏</button>
-          <button class="sug-btn" onclick="suggest('生成本月班级光迹月报')">📋 光迹月报</button>
+          <button class="sug-btn" onclick="suggest('生成本月班级成长月报')">📋 成长月报</button>
           <button class="sug-btn" onclick="suggest('帮我写一段儿童节班级寄语')">🌸 节日寄语</button>
         </div>
         <div class="chat-bottom">
@@ -905,8 +905,8 @@ body {
 <div class="overlay" id="ov-ai" onclick="bg_close(event,'ai')">
   <div class="modal modal-wide">
     <button class="modal-close" onclick="close_modal('ai')">✕</button>
-    <div class="modal-title">循循代拟 · 光笺文案</div>
-    <label class="field-lbl">灯芯姓名</label>
+    <div class="modal-title">循循代拟 · 星卡文案</div>
+    <label class="field-lbl">同学姓名</label>
     <input class="field-input" id="ai-name" placeholder="请输入学生姓名"/>
     <label class="field-lbl">关键词（逗号分隔）</label>
     <input class="field-input" id="ai-kw" placeholder="如：活泼好动，数学进步，书写待加强"/>
@@ -961,9 +961,9 @@ const AWARDS = [
 // ===== TABS =====
 const PAGE_META = {
   dashboard: ['灯火总览','三年二班 · 本学期'],
-  students:  ['灯芯录','42 位灯芯 · 星芒排行'],
-  awards:    ['光笺坊','模板库 · 循循代拟'],
-  tools:     ['光器箱','课堂小工具'],
+  students:  ['同学录','42 位同学 · 星芒排行'],
+  awards:    ['星卡坊','模板库 · 循循代拟'],
+  tools:     ['工具箱','课堂小工具'],
   chat:      ['问询循循','AI 助手 · 循循'],
 };
 
@@ -1065,7 +1065,7 @@ function addPts(name) {
   s.p += 5; renderStudents();
   toast(`✦ ${name} 获得 +5 星芒`);
 }
-function quickPoints() { toast('✦ 请先在灯芯录中选择同学'); go('students', document.querySelector('[data-tab=students]')); }
+function quickPoints() { toast('✦ 请先在同学录中选择同学'); go('students', document.querySelector('[data-tab=students]')); }
 
 // ===== AI AWARD =====
 const AI_TEMPLATES = [
@@ -1084,10 +1084,10 @@ function genAward(){
 // ===== CHAT =====
 const REPLIES = {
   '评语': '好的，林老师。请告诉我学生的姓名与 2-4 个关键词，我来生成三条供你选择。\n\n例如："王晓明，活泼好动，数学进步很大，书写待加强"，我会给你生成温暖而有针对性的评语版本。',
-  '游戏': '为你推荐一个 5 分钟的课堂游戏——「星落传声」：\n\n将班级分为 4 组，每组传递一个关键词，最后一位同学用这个词造句。答对的组获得 +2 星芒，自动计入灯芯录。\n\n需要我调整人数或规则，或者生成其他主题的游戏方案吗？',
-  '月报': '本月三年二班共积累 1,284 枚星芒，较上月增长 23%。\n\n✦ 前三名：王晓明 127 枚、陈雨桐 114 枚、李思远 98 枚\n✦ 班级整体参与度较高，小暖顺利晋升至「微光」阶段\n✦ 建议：本月可重点关注积分较低的 5 位灯芯，给予更多课堂鼓励\n\n需要我导出完整版月报吗？',
+  '游戏': '为你推荐一个 5 分钟的课堂游戏——「星落传声」：\n\n将班级分为 4 组，每组传递一个关键词，最后一位同学用这个词造句。答对的组获得 +2 星芒，自动计入同学录。\n\n需要我调整人数或规则，或者生成其他主题的游戏方案吗？',
+  '月报': '本月三年二班共积累 1,284 枚星芒，较上月增长 23%。\n\n✦ 前三名：王晓明 127 枚、陈雨桐 114 枚、李思远 98 枚\n✦ 班级整体参与度较高，星宝顺利晋升至「微光」阶段\n✦ 建议：本月可重点关注积分较低的 5 位同学，给予更多课堂鼓励\n\n需要我导出完整版月报吗？',
   '寄语': '为你拟一段儿童节班级寄语：\n\n"三年二班的每一位同学，你们是这个班级最温柔的光。今天是你们的节日，也是老师最想感谢你们的一天——感谢你们每一次举手、每一次微笑、每一次帮助同学。愿你们永远保持这份纯真，游于艺，志于道。祝儿童节快乐。"\n\n需要调整语气或加入班级专属内容吗？',
-  '奖状': '光笺坊里现有 6 款模板：晨光学者、进步之星、善良之心、特长之光、书香少年、班级之光。\n\n也可以点击「循循代拟」，告诉我学生姓名和关键词，我来生成个性化颁奖词。',
+  '奖状': '星卡坊里现有 6 款模板：晨光学者、进步之星、善良之心、特长之光、书香少年、班级之光。\n\n也可以点击「循循代拟」，告诉我学生姓名和关键词，我来生成个性化颁奖词。',
 };
 function getReply(msg) {
   for(const [k,v] of Object.entries(REPLIES)) if(msg.includes(k)) return v;
