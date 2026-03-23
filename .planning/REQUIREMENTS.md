@@ -75,31 +75,31 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| AUTH-01 | TBD | Pending |
-| AUTH-02 | TBD | Pending |
-| AUTH-03 | TBD | Pending |
-| CLAS-01 | TBD | Pending |
-| CLAS-02 | TBD | Pending |
-| CLAS-03 | TBD | Pending |
-| CLAS-04 | TBD | Pending |
-| REWD-01 | TBD | Pending |
-| REWD-02 | TBD | Pending |
-| REWD-03 | TBD | Pending |
-| PET-01 | TBD | Pending |
-| PET-02 | TBD | Pending |
-| CERT-01 | TBD | Pending |
-| CERT-02 | TBD | Pending |
-| TOOL-01 | TBD | Pending |
-| TOOL-02 | TBD | Pending |
-| GAME-01 | TBD | Pending |
-| AIAS-01 | TBD | Pending |
-| AIAS-02 | TBD | Pending |
+| AUTH-01 | Phase 1 | Pending |
+| AUTH-02 | Phase 1 | Pending |
+| AUTH-03 | Phase 1 | Pending |
+| CLAS-01 | Phase 1 | Pending |
+| CLAS-02 | Phase 1 | Pending |
+| CLAS-03 | Phase 1 | Pending |
+| CLAS-04 | Phase 2 | Pending |
+| REWD-01 | Phase 2 | Pending |
+| REWD-02 | Phase 2 | Pending |
+| REWD-03 | Phase 2 | Pending |
+| PET-01 | Phase 2 | Pending |
+| PET-02 | Phase 2 | Pending |
+| CERT-01 | Phase 3 | Pending |
+| CERT-02 | Phase 3 | Pending |
+| AIAS-01 | Phase 3 | Pending |
+| AIAS-02 | Phase 3 | Pending |
+| TOOL-01 | Phase 4 | Pending |
+| TOOL-02 | Phase 4 | Pending |
+| GAME-01 | Phase 4 | Pending |
 
 **Coverage:**
 - v1 requirements: 19 total
-- Mapped to phases: 0
-- Unmapped: 19 - Pending roadmap
+- Mapped to phases: 19
+- Unmapped: 0 - Complete
 
 ---
 *Requirements defined: 2026-03-23*
-*Last updated: 2026-03-23 after initial definition*
+*Last updated: 2026-03-23 after roadmap creation*
