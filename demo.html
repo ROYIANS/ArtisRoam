@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>游艺 · 微光班级系统</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=ZCOOL+XiaoWei&family=Noto+Serif+SC:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --sidebar: #1A0F07;
+  --sidebar-border: rgba(196,136,62,0.13);
+  --gold: #C4883E;
+  --gold-light: #E8C170;
+  --gold-pale: #F5E6C8;
+  --gold-glow: rgba(196,136,62,0.18);
+  --bg: #FAF6EE;
+  --card: #FFFDF8;
+  --text: #2D1A0E;
+  --soft: #7A5A42;
+  --muted: #B09070;
+  --border: rgba(196,136,62,0.14);
+  --rose: #C4716A;
+  --sage: #7A9E7E;
+  --lavender: #9B8BC4;
+}
+
+body {
+  font-family: 'Noto Serif SC', serif;
+  background: var(--bg);
+  color: var(--text);
+  height: 100vh;
+  display: flex;
+  overflow: hidden;
+  font-weight: 300;
+}
+
+/* ======== SIDEBAR ======== */
+.sidebar {
+  width: 228px;
+  min-width: 228px;
+  background: var(--sidebar);
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--sidebar-border);
+  position: relative;
+  overflow: hidden;
+}
+
+.sidebar::before {
+  content: '';
+  position: absolute;
+  top: -60px; left: -60px;
+  width: 220px; height: 220px;
+  background: radial-gradient(circle, rgba(196,136,62,0.07) 0%, transparent 70%);
+  pointer-events: none;
+}
+.sidebar::after {
+  content: '';
+  position: absolute;
+  bottom: 80px; right: -40px;
+  width: 140px; height: 140px;
+  background: radial-gradient(circle, rgba(196,136,62,0.04) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.logo-area {
+  padding: 26px 22px 18px;
+  border-bottom: 1px solid var(--sidebar-border);
+}
+.logo-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.logo-flame {
+  width: 28px; height: 28px;
+  position: relative;
+  display: flex; align-items: center; justify-content: center;
+}
+.flame-svg { animation: flicker 2.5s ease-in-out infinite; }
+@keyframes flicker {
+  0%,100% { transform: scale(1) rotate(-1deg); opacity: 1; }
+  30% { transform: scale(1.05) rotate(1deg); opacity: 0.9; }
+  60% { transform: scale(0.97) rotate(-0.5deg); opacity: 1; }
+}
+.logo-name {
+  font-family: 'ZCOOL XiaoWei', serif;
+  font-size: 22px;
+  color: var(--gold-light);
+  letter-spacing: 4px;
+}
+.logo-en {
+  font-size: 10px;
+  color: rgba(176,144,112,0.45);
+  letter-spacing: 2px;
+  margin-top: 6px;
+  font-weight: 300;
+}
+
+.sidebar-nav {
+  flex: 1;
+  padding: 14px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  overflow-y: auto;
+}
+.nav-label {
+  font-size: 9px;
+  color: rgba(176,144,112,0.35);
+  letter-spacing: 3px;
+  padding: 12px 12px 5px;
+  text-transform: uppercase;
+}
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 13px;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: background 0.18s, color 0.18s, border-color 0.18s;
+  color: rgba(232,193,112,0.42);
+  font-size: 13.5px;
+  letter-spacing: 1.5px;
+  border: 1px solid transparent;
+  position: relative;
+  user-select: none;
+}
+.nav-item:hover { background: rgba(196,136,62,0.07); color: rgba(232,193,112,0.8); }
+.nav-item.active {
+  background: rgba(196,136,62,0.1);
+  color: var(--gold-light);
+  border-color: rgba(196,136,62,0.18);
+}
+.nav-item.active::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 20%; bottom: 20%;
+  width: 2.5px;
+  background: var(--gold);
+  border-radius: 2px;
+  box-shadow: 0 0 8px rgba(196,136,62,0.5);
+}
+.nav-ico { width: 16px; height: 16px; opacity: 0.85; flex-shrink: 0; }
+.nav-badge {
+  margin-left: auto;
+  background: rgba(196,136,62,0.15);
+  color: var(--gold);
+  font-size: 10px;
+  padding: 1px 7px;
+  border-radius: 8px;
+  letter-spacing: 0;
+}
+
+.user-section {
+  padding: 14px 18px;
+  border-top: 1px solid var(--sidebar-border);
+  display: flex; align-items: center; gap: 11px;
+}
+.user-ava {
+  width: 36px; height: 36px;
+  background: linear-gradient(135deg, #C4883E, #E8C170);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'ZCOOL XiaoWei', serif;
+  font-size: 15px; color: #1A0F07;
+  box-shadow: 0 0 14px rgba(196,136,62,0.28), 0 0 0 2px rgba(196,136,62,0.12);
+  flex-shrink: 0;
+}
+.user-info { flex: 1; min-width: 0; }
+.user-name { font-size: 13px; color: var(--gold-light); letter-spacing: 1px; }
+.user-badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 10px; color: var(--gold);
+  background: rgba(196,136,62,0.1);
+  padding: 2px 9px; border-radius: 10px;
+  border: 1px solid rgba(196,136,62,0.18);
+  margin-top: 4px; letter-spacing: 0.5px;
+}
+.pulse-dot {
+  width: 4px; height: 4px;
+  background: var(--gold); border-radius: 50%;
+  box-shadow: 0 0 5px var(--gold);
+  animation: glow-pulse 2.2s ease-in-out infinite;
+}
+@keyframes glow-pulse {
+  0%,100% { box-shadow: 0 0 5px var(--gold); opacity: 1; }
+  50% { box-shadow: 0 0 10px var(--gold), 0 0 20px rgba(196,136,62,0.25); opacity: 0.7; }
+}
+
+/* ======== MAIN ======== */
+.main { flex: 1; display: flex; flex-direction: column; overflow: hidden; min-width: 0; }
+
+.topbar {
+  height: 58px;
+  padding: 0 30px;
+  display: flex; align-items: center; justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+  background: rgba(250,246,238,0.92);
+  backdrop-filter: blur(8px);
+  flex-shrink: 0;
+}
+.topbar-left { display: flex; align-items: center; gap: 12px; }
+.page-title {
+  font-family: 'ZCOOL XiaoWei', serif;
+  font-size: 16px; color: var(--text);
+  letter-spacing: 3px;
+}
+.page-crumb { font-size: 11px; color: var(--muted); letter-spacing: 1px; }
+.topbar-right { display: flex; align-items: center; gap: 10px; }
+
+.btn-ghost {
+  background: transparent; color: var(--soft);
+  border: 1px solid var(--border);
+  padding: 6px 16px; border-radius: 20px;
+  font-family: 'Noto Serif SC', serif;
+  font-size: 12.5px; letter-spacing: 0.5px;
+  cursor: pointer; transition: all 0.18s;
+}
+.btn-ghost:hover { background: rgba(196,136,62,0.06); border-color: rgba(196,136,62,0.25); color: var(--gold); }
+
+.btn-prime {
+  background: linear-gradient(135deg, #C4883E, #D4A050);
+  color: #1A0F07; border: none;
+  padding: 7px 18px; border-radius: 20px;
+  font-family: 'Noto Serif SC', serif;
+  font-size: 12.5px; letter-spacing: 0.5px;
+  cursor: pointer; transition: all 0.2s;
+  box-shadow: 0 2px 14px rgba(196,136,62,0.22);
+}
+.btn-prime:hover { transform: translateY(-1px); box-shadow: 0 5px 20px rgba(196,136,62,0.32); }
+
+.content {
+  flex: 1; overflow-y: auto; padding: 26px 30px;
+}
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-thumb { background: rgba(196,136,62,0.18); border-radius: 2px; }
+
+/* ======== PANELS ======== */
+.panel { display: none; animation: panelIn 0.28s ease; }
+.panel.active { display: block; }
+@keyframes panelIn {
+  from { opacity: 0; transform: translateY(7px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ======== DASHBOARD ======== */
+.xunxun-banner {
+  background: linear-gradient(135deg, #221408 0%, #2E1B0D 60%, #3A2210 100%);
+  border-radius: 16px;
+  padding: 22px 26px;
+  display: flex; align-items: center; gap: 22px;
+  margin-bottom: 22px;
+  border: 1px solid rgba(196,136,62,0.18);
+  position: relative; overflow: hidden;
+}
+.xunxun-banner::before {
+  content: '';
+  position: absolute;
+  top: -40px; right: 60px;
+  width: 180px; height: 180px;
+  background: radial-gradient(circle, rgba(196,136,62,0.1) 0%, transparent 70%);
+  pointer-events: none;
+}
+.xunxun-banner::after {
+  content: '';
+  position: absolute;
+  bottom: -30px; left: 40px;
+  width: 120px; height: 120px;
+  background: radial-gradient(circle, rgba(122,158,126,0.05) 0%, transparent 70%);
+  pointer-events: none;
+}
+.xunxun-ava {
+  flex-shrink: 0;
+  animation: float-gentle 4s ease-in-out infinite;
+}
+@keyframes float-gentle {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+.xunxun-body { flex: 1; }
+.xunxun-label { font-size: 10px; color: var(--gold); letter-spacing: 3px; margin-bottom: 6px; }
+.xunxun-msg { font-size: 14px; color: #F0E0C8; line-height: 1.8; font-weight: 300; }
+.xunxun-msg strong { color: var(--gold-light); font-weight: 400; }
+.xunxun-cta { flex-shrink: 0; }
+
+.stats-row { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; margin-bottom: 20px; }
+.stat-card {
+  background: var(--card);
+  border-radius: 14px;
+  padding: 19px 20px;
+  border: 1px solid var(--border);
+  transition: all 0.2s;
+  position: relative; overflow: hidden;
+  cursor: default;
+}
+.stat-card:hover { transform: translateY(-2px); box-shadow: 0 6px 22px rgba(196,136,62,0.09); }
+.stat-card .corner {
+  position: absolute; top: 0; right: 0;
+  width: 56px; height: 56px;
+  border-radius: 0 14px 0 56px;
+  opacity: 0.07;
+}
+.stat-lbl { font-size: 10px; color: var(--muted); letter-spacing: 2.5px; margin-bottom: 10px; }
+.stat-val { font-family: 'ZCOOL XiaoWei', serif; font-size: 30px; color: var(--text); }
+.stat-val span { font-size: 12px; color: var(--soft); margin-left: 3px; }
+.stat-hint { font-size: 11px; color: var(--sage); margin-top: 6px; }
+
+.two-col { display: grid; grid-template-columns: 1fr 1.5fr; gap: 16px; }
+
+/* PET */
+.pet-card {
+  background: var(--card);
+  border-radius: 14px;
+  padding: 22px 20px;
+  border: 1px solid var(--border);
+  display: flex; flex-direction: column; align-items: center;
+  text-align: center;
+}
+.card-lbl { font-size: 10px; color: var(--muted); letter-spacing: 3px; align-self: flex-start; margin-bottom: 16px; }
+.pet-wrap {
+  position: relative;
+  width: 110px; height: 120px;
+  display: flex; align-items: center; justify-content: center;
+}
+.pet-aura {
+  position: absolute; inset: 0;
+  background: radial-gradient(circle, rgba(232,193,112,0.14) 0%, transparent 70%);
+  border-radius: 50%;
+  animation: breathe 3.5s ease-in-out infinite;
+}
+@keyframes breathe {
+  0%,100% { transform: scale(1); opacity: 0.6; }
+  50% { transform: scale(1.18); opacity: 1; }
+}
+.pet-svg-wrap { animation: float-gentle 4.5s ease-in-out infinite; position: relative; z-index: 1; }
+.pet-name { font-family: 'ZCOOL XiaoWei', serif; font-size: 18px; color: var(--text); letter-spacing: 2px; margin-top: 14px; }
+.pet-stage { font-size: 11px; color: var(--gold); letter-spacing: 1px; margin-top: 4px; }
+.xp-bar { width: 100%; height: 5px; background: rgba(196,136,62,0.1); border-radius: 3px; margin-top: 16px; overflow: hidden; }
+.xp-fill { height: 100%; width: 68%; background: linear-gradient(90deg, #C4883E, #E8C170); border-radius: 3px; }
+.xp-text { font-size: 10px; color: var(--muted); margin-top: 7px; letter-spacing: 0.5px; }
+
+/* FEED */
+.feed-card { background: var(--card); border-radius: 14px; padding: 20px; border: 1px solid var(--border); }
+.feed-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+.feed-more { font-size: 11px; color: var(--gold); cursor: pointer; letter-spacing: 0.5px; }
+.feed-more:hover { text-decoration: underline; }
+.feed-item {
+  display: flex; align-items: flex-start; gap: 11px;
+  padding: 9px 10px; border-radius: 8px; transition: background 0.15s;
+}
+.feed-item:hover { background: rgba(196,136,62,0.04); }
+.feed-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; margin-top: 5px; }
+.dot-g { background: var(--gold); box-shadow: 0 0 7px rgba(196,136,62,0.45); }
+.dot-s { background: var(--sage); box-shadow: 0 0 7px rgba(122,158,126,0.45); }
+.dot-r { background: var(--rose); box-shadow: 0 0 7px rgba(196,113,106,0.45); }
+.dot-l { background: var(--lavender); box-shadow: 0 0 7px rgba(155,139,196,0.4); }
+.feed-txt { flex: 1; font-size: 13px; color: var(--soft); line-height: 1.6; }
+.feed-em { color: var(--text); font-weight: 400; }
+.feed-strong { color: var(--gold); }
+.feed-time { font-size: 10.5px; color: var(--muted); white-space: nowrap; }
+
+/* ======== STUDENTS ======== */
+.sec-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+.search-input {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 20px; padding: 7px 16px;
+  font-family: 'Noto Serif SC', serif; font-size: 13px; color: var(--text);
+  outline: none; width: 190px; transition: border-color 0.2s;
+}
+.search-input:focus { border-color: rgba(196,136,62,0.35); }
+.student-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(155px,1fr)); gap: 12px; }
+.stu-card {
+  background: var(--card); border-radius: 14px;
+  padding: 18px 15px; border: 1px solid var(--border);
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  transition: all 0.2s; cursor: pointer;
+}
+.stu-card:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(196,136,62,0.09); border-color: rgba(196,136,62,0.25); }
+.stu-ava {
+  width: 44px; height: 44px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'ZCOOL XiaoWei', serif; font-size: 17px;
+  margin-bottom: 10px;
+}
+.stu-name { font-size: 14px; color: var(--text); letter-spacing: 1px; margin-bottom: 4px; }
+.stu-pts { font-family: 'ZCOOL XiaoWei', serif; font-size: 22px; color: var(--gold); }
+.stu-lbl { font-size: 10px; color: var(--muted); letter-spacing: 1.5px; margin-top: 1px; }
+.stu-btn {
+  margin-top: 11px; width: 100%;
+  padding: 5px 0; border-radius: 20px;
+  border: 1px solid rgba(196,136,62,0.22);
+  background: transparent; color: var(--gold);
+  font-size: 11.5px; cursor: pointer;
+  transition: all 0.18s; font-family: 'Noto Serif SC', serif;
+  letter-spacing: 0.5px;
+}
+.stu-btn:hover { background: rgba(196,136,62,0.08); }
+
+/* ======== AWARDS ======== */
+.cat-row { display: flex; gap: 7px; margin-bottom: 18px; flex-wrap: wrap; }
+.cat-btn {
+  padding: 6px 15px; border-radius: 20px;
+  border: 1px solid var(--border); background: transparent;
+  font-family: 'Noto Serif SC', serif; font-size: 12.5px;
+  color: var(--soft); cursor: pointer; transition: all 0.18s;
+  letter-spacing: 0.5px;
+}
+.cat-btn:hover, .cat-btn.on { background: rgba(196,136,62,0.09); border-color: rgba(196,136,62,0.28); color: var(--gold); }
+.award-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; }
+.award-card {
+  background: var(--card); border-radius: 14px;
+  border: 1px solid var(--border); overflow: hidden;
+  transition: all 0.2s; cursor: pointer;
+}
+.award-card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(196,136,62,0.1); }
+.award-face {
+  height: 115px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 36px; position: relative; overflow: hidden;
+}
+.award-face::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: inherit;
+  filter: blur(0);
+}
+.award-info { padding: 11px 13px; border-top: 1px solid var(--border); }
+.award-name { font-size: 13.5px; color: var(--text); letter-spacing: 1px; margin-bottom: 3px; }
+.award-tag { font-size: 10px; color: var(--muted); letter-spacing: 1px; }
+
+/* ======== TOOLS ======== */
+.tools-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 15px; }
+.tool-card {
+  background: var(--card); border-radius: 16px;
+  padding: 26px 24px; border: 1px solid var(--border);
+  cursor: pointer; transition: all 0.2s;
+  display: flex; flex-direction: column; gap: 12px;
+}
+.tool-card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(196,136,62,0.09); }
+.tool-ico { width: 46px; height: 46px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 20px; }
+.tool-name { font-family: 'ZCOOL XiaoWei', serif; font-size: 19px; letter-spacing: 2px; color: var(--text); }
+.tool-desc { font-size: 13px; color: var(--muted); line-height: 1.7; }
+
+/* ======== CHAT ======== */
+.chat-wrap { display: flex; flex-direction: column; height: calc(100vh - 58px - 56px); max-height: 620px; }
+.chat-msgs { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 15px; padding-bottom: 12px; }
+.msg { display: flex; gap: 11px; max-width: 82%; animation: panelIn 0.2s ease; }
+.msg.usr { align-self: flex-end; flex-direction: row-reverse; }
+.msg-ava {
+  width: 30px; height: 30px; border-radius: 50%;
+  flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 13px;
+}
+.msg-ava.ai-ava { background: linear-gradient(135deg, #221408, #2E1B0D); border: 1px solid rgba(196,136,62,0.25); }
+.msg-ava.usr-ava { background: linear-gradient(135deg, #C4883E, #E8C170); color: #1A0F07; font-family: 'ZCOOL XiaoWei', serif; }
+.msg-bub { padding: 11px 15px; border-radius: 14px; font-size: 13.5px; line-height: 1.75; }
+.msg.ai .msg-bub { background: var(--card); border: 1px solid var(--border); color: var(--text); border-top-left-radius: 3px; }
+.msg.usr .msg-bub { background: linear-gradient(135deg, #221408, #2E1B0D); color: #F0E0C8; border-top-right-radius: 3px; border: 1px solid rgba(196,136,62,0.15); }
+.typing-dot { display: inline-block; width: 6px; height: 6px; background: var(--muted); border-radius: 50%; margin: 0 2px; animation: typing 1s ease-in-out infinite; }
+.typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.typing-dot:nth-child(3) { animation-delay: 0.4s; }
+@keyframes typing { 0%,60%,100% { transform: translateY(0); } 30% { transform: translateY(-5px); } }
+.chat-bottom { display: flex; gap: 9px; margin-top: 15px; align-items: flex-end; }
+.chat-inp {
+  flex: 1; background: var(--card);
+  border: 1px solid var(--border); border-radius: 12px;
+  padding: 11px 15px; font-family: 'Noto Serif SC', serif;
+  font-size: 13.5px; color: var(--text); outline: none;
+  resize: none; min-height: 46px; max-height: 120px;
+  transition: border-color 0.2s;
+}
+.chat-inp:focus { border-color: rgba(196,136,62,0.35); }
+.chat-send {
+  width: 44px; height: 44px; flex-shrink: 0;
+  background: linear-gradient(135deg, #C4883E, #D4A050);
+  border: none; border-radius: 12px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s; box-shadow: 0 2px 12px rgba(196,136,62,0.22);
+}
+.chat-send:hover { transform: scale(1.06); box-shadow: 0 4px 18px rgba(196,136,62,0.35); }
+.chat-suggestions { display: flex; gap: 7px; margin-top: 10px; flex-wrap: wrap; }
+.sug-btn {
+  padding: 5px 13px; border-radius: 20px;
+  border: 1px solid var(--border); background: transparent;
+  font-family: 'Noto Serif SC', serif; font-size: 12px; color: var(--soft);
+  cursor: pointer; transition: all 0.18s; letter-spacing: 0.5px;
+}
+.sug-btn:hover { background: rgba(196,136,62,0.07); color: var(--gold); border-color: rgba(196,136,62,0.25); }
+
+/* ======== MODALS ======== */
+.overlay {
+  position: fixed; inset: 0;
+  background: rgba(26,15,7,0.72);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 200; backdrop-filter: blur(5px);
+  opacity: 0; pointer-events: none; transition: opacity 0.25s;
+}
+.overlay.show { opacity: 1; pointer-events: all; }
+.modal {
+  background: var(--bg); border-radius: 20px;
+  padding: 36px 36px 28px; width: 380px;
+  border: 1px solid rgba(196,136,62,0.2);
+  box-shadow: 0 24px 64px rgba(0,0,0,0.35);
+  transform: scale(0.94); transition: transform 0.25s;
+  position: relative;
+}
+.overlay.show .modal { transform: scale(1); }
+.modal-wide { width: 460px; }
+.modal-title {
+  font-family: 'ZCOOL XiaoWei', serif;
+  font-size: 13px; color: var(--muted);
+  letter-spacing: 3.5px; margin-bottom: 22px;
+}
+.modal-close {
+  position: absolute; top: 18px; right: 20px;
+  width: 28px; height: 28px; border-radius: 50%;
+  background: transparent; border: 1px solid var(--border);
+  color: var(--muted); font-size: 14px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.18s;
+}
+.modal-close:hover { background: rgba(196,136,62,0.08); color: var(--text); }
+.modal-foot { display: flex; gap: 10px; justify-content: center; margin-top: 26px; }
+
+/* STAR FALL */
+.sf-name {
+  font-family: 'ZCOOL XiaoWei', serif;
+  font-size: 52px; color: var(--text); letter-spacing: 5px;
+  min-height: 72px; display: flex; align-items: center; justify-content: center;
+  transition: all 0.05s;
+}
+.sf-sub { font-size: 12px; color: var(--muted); letter-spacing: 1px; text-align: center; margin-top: 6px; min-height: 20px; }
+.sf-spinning { animation: sf-blur 0.08s linear infinite; }
+@keyframes sf-blur { 0% { opacity:1; } 50% { opacity:0.3; } 100% { opacity:1; } }
+
+/* TIMER */
+.timer-big {
+  font-family: 'ZCOOL XiaoWei', serif;
+  font-size: 66px; color: var(--text); letter-spacing: 5px;
+  text-align: center; margin: 16px 0;
+}
+.timer-presets { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+
+/* AI Modal */
+.field-lbl { font-size: 11px; color: var(--muted); letter-spacing: 2px; display: block; margin-bottom: 7px; }
+.field-input {
+  width: 100%; padding: 10px 14px;
+  border: 1px solid var(--border); border-radius: 9px;
+  background: var(--card); font-family: 'Noto Serif SC', serif;
+  font-size: 13.5px; color: var(--text); outline: none;
+  transition: border-color 0.2s; margin-bottom: 14px;
+}
+.field-input:focus { border-color: rgba(196,136,62,0.38); }
+.ai-result {
+  display: none;
+  background: rgba(196,136,62,0.05);
+  border: 1px solid rgba(196,136,62,0.14);
+  border-radius: 10px; padding: 14px;
+  font-size: 13.5px; color: var(--soft); line-height: 1.85;
+  letter-spacing: 0.3px; margin-top: 4px;
+  font-weight: 300;
+}
+
+/* QUIZ */
+.quiz-state-big {
+  font-family: 'ZCOOL XiaoWei', serif;
+  font-size: 46px; color: var(--text); letter-spacing: 3px;
+  text-align: center; margin: 18px 0 6px;
+  min-height: 60px;
+}
+.quiz-sub { font-size: 12.5px; color: var(--muted); letter-spacing: 1px; text-align: center; }
+
+/* TOAST */
+.toast {
+  position: fixed; bottom: 24px; right: 24px;
+  background: linear-gradient(135deg, #221408, #2E1B0D);
+  color: var(--gold-light); padding: 11px 20px;
+  border-radius: 12px; font-size: 13px; letter-spacing: 0.5px;
+  border: 1px solid rgba(196,136,62,0.22);
+  z-index: 999; animation: panelIn 0.3s ease;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+  font-family: 'Noto Serif SC', serif;
+}
+</style>
+</head>
+<body>
+
+<!-- ===== SIDEBAR ===== -->
+<aside class="sidebar">
+  <div class="logo-area">
+    <div class="logo-row">
+      <div class="logo-flame">
+        <svg class="flame-svg" width="26" height="26" viewBox="0 0 26 26" fill="none">
+          <path d="M13 2C13 2 9 8 9 12C9 14.2 10.8 16 13 16C15.2 16 17 14.2 17 12C17 8 13 2 13 2Z" fill="url(#fg1)"/>
+          <path d="M13 8C13 8 11 11 11 13C11 14.1 11.9 15 13 15C14.1 15 15 14.1 15 13C15 11 13 8 13 8Z" fill="url(#fg2)" opacity="0.7"/>
+          <circle cx="13" cy="20" r="2" fill="rgba(196,136,62,0.25)"/>
+          <defs>
+            <linearGradient id="fg1" x1="13" y1="2" x2="13" y2="16" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#E8C170"/>
+              <stop offset="100%" stop-color="#C4883E"/>
+            </linearGradient>
+            <linearGradient id="fg2" x1="13" y1="8" x2="13" y2="15" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FFF8E8"/>
+              <stop offset="100%" stop-color="#E8C170"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <div class="logo-name">游艺</div>
+    </div>
+    <div class="logo-en">Yóu Yì · 志于道，游于艺</div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <div class="nav-label">主 殿</div>
+    <div class="nav-item active" data-tab="dashboard" onclick="go('dashboard',this)">
+      <svg class="nav-ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4">
+        <path d="M3 8l7-5 7 5v9a1 1 0 01-1 1H4a1 1 0 01-1-1V8z"/><polyline points="8 18 8 11 12 11 12 18"/>
+      </svg>
+      灯火总览
+    </div>
+    <div class="nav-item" data-tab="students" onclick="go('students',this)">
+      <svg class="nav-ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4">
+        <circle cx="10" cy="7" r="3"/><path d="M4 17c0-3 2.7-5.5 6-5.5s6 2.5 6 5.5"/>
+      </svg>
+      灯芯录
+      <span class="nav-badge">42</span>
+    </div>
+    <div class="nav-item" data-tab="awards" onclick="go('awards',this)">
+      <svg class="nav-ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4">
+        <path d="M10 2l2.4 4.9 5.4.8-3.9 3.8.9 5.4L10 14.4l-4.8 2.5.9-5.4L2.2 7.7l5.4-.8z"/>
+      </svg>
+      光笺坊
+    </div>
+
+    <div class="nav-label" style="margin-top:6px">课 堂</div>
+    <div class="nav-item" data-tab="tools" onclick="go('tools',this)">
+      <svg class="nav-ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4">
+        <rect x="2" y="2" width="6" height="6" rx="1"/><rect x="12" y="2" width="6" height="6" rx="1"/>
+        <rect x="12" y="12" width="6" height="6" rx="1"/><rect x="2" y="12" width="6" height="6" rx="1"/>
+      </svg>
+      光器箱
+    </div>
+    <div class="nav-item" data-tab="chat" onclick="go('chat',this)">
+      <svg class="nav-ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4">
+        <path d="M18 13a2 2 0 01-2 2H6l-4 4V5a2 2 0 012-2h12a2 2 0 012 2z"/>
+      </svg>
+      问询循循
+    </div>
+  </nav>
+
+  <div class="user-section">
+    <div class="user-ava">林</div>
+    <div class="user-info">
+      <div class="user-name">林老师</div>
+      <div class="user-badge"><div class="pulse-dot"></div>执灯人</div>
+    </div>
+  </div>
+</aside>
+
+<!-- ===== MAIN ===== -->
+<main class="main">
+  <div class="topbar">
+    <div class="topbar-left">
+      <div class="page-title" id="pg-title">灯火总览</div>
+      <div class="page-crumb" id="pg-crumb">三年二班 · 本学期</div>
+    </div>
+    <div class="topbar-right">
+      <button class="btn-ghost" onclick="open_modal('starfall')">☆ 星落点名</button>
+      <button class="btn-prime" onclick="quickPoints()">✦ 赐予星芒</button>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- ===== DASHBOARD ===== -->
+    <div class="panel active" id="p-dashboard">
+      <div class="xunxun-banner">
+        <div class="xunxun-ava">
+          <svg width="62" height="68" viewBox="0 0 62 68" fill="none">
+            <ellipse cx="31" cy="54" rx="16" ry="12" fill="rgba(232,193,112,0.08)"/>
+            <ellipse cx="31" cy="50" rx="13" ry="10" fill="#F5E6C8"/>
+            <circle cx="31" cy="35" r="17" fill="#F5E6C8"/>
+            <ellipse cx="20" cy="20" rx="6" ry="9" fill="#F5E6C8"/>
+            <ellipse cx="42" cy="20" rx="6" ry="9" fill="#F5E6C8"/>
+            <ellipse cx="20" cy="20" rx="3.5" ry="6" fill="#E8C170" opacity="0.38"/>
+            <ellipse cx="42" cy="20" rx="3.5" ry="6" fill="#E8C170" opacity="0.38"/>
+            <path d="M25 33 Q28 30 31 33" stroke="#3D2417" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+            <path d="M31 33 Q34 30 37 33" stroke="#3D2417" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+            <ellipse cx="31" cy="37.5" rx="2" ry="1.2" fill="#C4883E" opacity="0.5"/>
+            <ellipse cx="23" cy="37" rx="4" ry="2" fill="#E8A090" opacity="0.22"/>
+            <ellipse cx="39" cy="37" rx="4" ry="2" fill="#E8A090" opacity="0.22"/>
+            <ellipse cx="31" cy="52" rx="8" ry="6" fill="rgba(232,193,112,0.15)"/>
+            <circle cx="50" cy="14" r="2" fill="#E8C170" opacity="0.6"/>
+            <circle cx="12" cy="22" r="1.5" fill="#E8C170" opacity="0.4"/>
+            <circle cx="54" cy="40" r="1" fill="#E8C170" opacity="0.35"/>
+          </svg>
+        </div>
+        <div class="xunxun-body">
+          <div class="xunxun-label">循循 · 今日问候</div>
+          <div class="xunxun-msg">下午好，林老师。三年二班本月已积累 <strong>1,284 枚星芒</strong>，小暖已升至第二阶段「微光」。期末将近，<strong>循循评语工坊</strong>已就绪，随时可为你生成个性化光笺文案。</div>
+        </div>
+        <div class="xunxun-cta">
+          <button class="btn-prime" onclick="go('chat', document.querySelector('[data-tab=chat]'))">与循循对话</button>
+        </div>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="corner" style="background:var(--gold)"></div>
+          <div class="stat-lbl">灯 芯 总 数</div>
+          <div class="stat-val">42<span>人</span></div>
+          <div class="stat-hint">↗ 三年二班</div>
+        </div>
+        <div class="stat-card">
+          <div class="corner" style="background:var(--rose)"></div>
+          <div class="stat-lbl">本 月 星 芒</div>
+          <div class="stat-val">1,284<span>枚</span></div>
+          <div class="stat-hint">↗ 较上月 +23%</div>
+        </div>
+        <div class="stat-card">
+          <div class="corner" style="background:var(--sage)"></div>
+          <div class="stat-lbl">累 计 光 笺</div>
+          <div class="stat-val">67<span>张</span></div>
+          <div class="stat-hint">本学期颁出</div>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="pet-card">
+          <div class="card-lbl">班 级 暖 灵</div>
+          <div class="pet-wrap">
+            <div class="pet-aura"></div>
+            <div class="pet-svg-wrap">
+              <svg width="108" height="118" viewBox="0 0 108 118" fill="none">
+                <ellipse cx="54" cy="96" rx="28" ry="16" fill="rgba(232,193,112,0.08)"/>
+                <path d="M54 104 Q42 116 33 112 Q28 104 38 100 Q46 102 54 104Z" fill="#F5E6C8"/>
+                <ellipse cx="54" cy="82" rx="20" ry="16" fill="#F5E6C8"/>
+                <circle cx="54" cy="60" r="26" fill="#F5E6C8"/>
+                <ellipse cx="34" cy="37" rx="9" ry="13" fill="#F5E6C8"/>
+                <ellipse cx="74" cy="37" rx="9" ry="13" fill="#F5E6C8"/>
+                <ellipse cx="34" cy="37" rx="5.5" ry="9" fill="#E8C170" opacity="0.35"/>
+                <ellipse cx="74" cy="37" rx="5.5" ry="9" fill="#E8C170" opacity="0.35"/>
+                <path d="M46 58 Q50 54 54 58" stroke="#3D2417" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+                <path d="M54 58 Q58 54 62 58" stroke="#3D2417" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+                <ellipse cx="54" cy="64" rx="3" ry="1.8" fill="#C4883E" opacity="0.45"/>
+                <ellipse cx="42" cy="64" rx="6" ry="3" fill="#E8A090" opacity="0.2"/>
+                <ellipse cx="66" cy="64" rx="6" ry="3" fill="#E8A090" opacity="0.2"/>
+                <ellipse cx="54" cy="84" rx="13" ry="10" fill="rgba(232,193,112,0.18)"/>
+                <circle cx="88" cy="30" r="2.5" fill="#E8C170" opacity="0.65"/>
+                <circle cx="18" cy="42" r="2" fill="#E8C170" opacity="0.45"/>
+                <circle cx="92" cy="68" r="1.3" fill="#E8C170" opacity="0.38"/>
+                <circle cx="22" cy="74" r="1" fill="#E8C170" opacity="0.3"/>
+              </svg>
+            </div>
+          </div>
+          <div class="pet-name">小暖</div>
+          <div class="pet-stage">暖灵 · 第二阶「微光」</div>
+          <div class="xp-bar"><div class="xp-fill"></div></div>
+          <div class="xp-text">680 / 1000 星芒 &nbsp;·&nbsp; 距「晨曦」阶段还差 320 枚</div>
+        </div>
+
+        <div class="feed-card">
+          <div class="feed-header">
+            <div class="card-lbl" style="margin:0">近 期 光 迹</div>
+            <div class="feed-more">查看全部 →</div>
+          </div>
+          <div>
+            <div class="feed-item"><div class="feed-dot dot-g"></div><div class="feed-txt"><span class="feed-em">王晓明</span> 因「课堂积极发言」获得 <span class="feed-strong">+5 星芒</span></div><div class="feed-time">10分钟前</div></div>
+            <div class="feed-item"><div class="feed-dot dot-s"></div><div class="feed-txt"><span class="feed-em">第三组</span> 完成小组挑战，共获 <span class="feed-strong">+20 星芒</span></div><div class="feed-time">32分钟前</div></div>
+            <div class="feed-item"><div class="feed-dot dot-g"></div><div class="feed-txt"><span class="feed-em">陈雨桐</span> 获颁「进步之光」光笺一张 ✨</div><div class="feed-time">昨天</div></div>
+            <div class="feed-item"><div class="feed-dot dot-r"></div><div class="feed-txt"><span class="feed-em">小暖</span> 完成进化，升至「微光」阶段 🌟</div><div class="feed-time">昨天</div></div>
+            <div class="feed-item"><div class="feed-dot dot-g"></div><div class="feed-txt"><span class="feed-em">李思远</span> 因「帮助同学」获得 <span class="feed-strong">+3 星芒</span></div><div class="feed-time">2天前</div></div>
+            <div class="feed-item"><div class="feed-dot dot-l"></div><div class="feed-txt">循循生成本月<span class="feed-em">「班级光迹月报」</span>，已可查看</div><div class="feed-time">3天前</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== STUDENTS ===== -->
+    <div class="panel" id="p-students">
+      <div class="sec-bar">
+        <input class="search-input" placeholder="🔍 寻找灯芯…" oninput="filterStudents(this.value)"/>
+        <div style="display:flex;gap:9px">
+          <button class="btn-ghost">分燃成组</button>
+          <button class="btn-prime" onclick="quickPoints()">✦ 赐予星芒</button>
+        </div>
+      </div>
+      <div class="student-grid" id="stu-grid"></div>
+    </div>
+
+    <!-- ===== AWARDS ===== -->
+    <div class="panel" id="p-awards">
+      <div class="cat-row">
+        <button class="cat-btn on">全部光笺</button>
+        <button class="cat-btn" onclick="catClick(this)">学业之光</button>
+        <button class="cat-btn" onclick="catClick(this)">品德之光</button>
+        <button class="cat-btn" onclick="catClick(this)">进步之光</button>
+        <button class="cat-btn" onclick="catClick(this)">特长之光</button>
+        <button class="btn-prime" style="margin-left:auto" onclick="open_modal('ai')">✦ 循循代拟</button>
+      </div>
+      <div class="award-grid" id="award-grid"></div>
+    </div>
+
+    <!-- ===== TOOLS ===== -->
+    <div class="panel" id="p-tools">
+      <div class="tools-grid">
+        <div class="tool-card" onclick="open_modal('starfall')">
+          <div class="tool-ico" style="background:rgba(196,136,62,0.1)">⭐</div>
+          <div class="tool-name">星落点名</div>
+          <div class="tool-desc">随机从灯芯录中唤起一位同学，可设置权重，让每一颗星都有机会发光。</div>
+        </div>
+        <div class="tool-card" onclick="open_modal('timer')">
+          <div class="tool-ico" style="background:rgba(122,158,126,0.1)">⏳</div>
+          <div class="tool-name">沙漏计时</div>
+          <div class="tool-desc">课堂限时、小组讨论、考试监控，三种模式一键切换，时光不急，恰好够用。</div>
+        </div>
+        <div class="tool-card" onclick="open_modal('quiz')">
+          <div class="tool-ico" style="background:rgba(196,113,106,0.1)">🔔</div>
+          <div class="tool-name">抢答台</div>
+          <div class="tool-desc">快速开启抢答，答对自动计入星芒，课堂热度一气呵成，无缝衔接激励体系。</div>
+        </div>
+        <div class="tool-card">
+          <div class="tool-ico" style="background:rgba(155,139,196,0.1)">🎲</div>
+          <div class="tool-name">分燃成组</div>
+          <div class="tool-desc">按人数、性别均衡、星芒层级等多种条件随机分组，可视化结果，支持重抽。</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== CHAT ===== -->
+    <div class="panel" id="p-chat">
+      <div class="chat-wrap">
+        <div class="chat-msgs" id="chat-msgs">
+          <div class="msg ai">
+            <div class="msg-ava ai-ava">
+              <svg width="18" height="18" viewBox="0 0 62 68" fill="none">
+                <circle cx="31" cy="35" r="17" fill="#F5E6C8"/>
+                <ellipse cx="20" cy="20" rx="6" ry="9" fill="#F5E6C8"/>
+                <ellipse cx="42" cy="20" rx="6" ry="9" fill="#F5E6C8"/>
+                <path d="M25 33 Q28 30 31 33" stroke="#3D2417" stroke-width="2" stroke-linecap="round" fill="none"/>
+                <path d="M31 33 Q34 30 37 33" stroke="#3D2417" stroke-width="2" stroke-linecap="round" fill="none"/>
+              </svg>
+            </div>
+            <div class="msg-bub">你好，林老师。我是循循——循循然善诱人，愿为你分担班级的大小事。<br><br>你可以让我帮你 <strong>生成期末评语</strong>、<strong>设计课堂活动</strong>，或者 <strong>整理本月的班级光迹月报</strong>。有什么需要，告诉我就好。</div>
+          </div>
+        </div>
+        <div class="chat-suggestions">
+          <button class="sug-btn" onclick="suggest('帮我生成期末评语')">✏️ 期末评语</button>
+          <button class="sug-btn" onclick="suggest('设计一个5分钟课堂游戏')">🎮 课堂游戏</button>
+          <button class="sug-btn" onclick="suggest('生成本月班级光迹月报')">📋 光迹月报</button>
+          <button class="sug-btn" onclick="suggest('帮我写一段儿童节班级寄语')">🌸 节日寄语</button>
+        </div>
+        <div class="chat-bottom">
+          <textarea class="chat-inp" id="chat-inp" placeholder="告诉循循你需要什么…" rows="1" onkeydown="chatEnter(event)"></textarea>
+          <button class="chat-send" onclick="sendChat()">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#1A0F07" stroke-width="2.5" stroke-linecap="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<!-- ===== MODALS ===== -->
+
+<!-- STAR FALL -->
+<div class="overlay" id="ov-starfall" onclick="bg_close(event,'starfall')">
+  <div class="modal">
+    <button class="modal-close" onclick="close_modal('starfall')">✕</button>
+    <div class="modal-title">星 落 点 名</div>
+    <div class="sf-name" id="sf-name">—</div>
+    <div class="sf-sub" id="sf-sub">点击「星落」，让星光落在某处</div>
+    <div class="modal-foot">
+      <button class="btn-prime" onclick="doStarfall()">✦ 星落</button>
+      <button class="btn-ghost" onclick="close_modal('starfall')">完成</button>
+    </div>
+  </div>
+</div>
+
+<!-- TIMER -->
+<div class="overlay" id="ov-timer" onclick="bg_close(event,'timer')">
+  <div class="modal">
+    <button class="modal-close" onclick="close_modal('timer');resetTimer()">✕</button>
+    <div class="modal-title">沙 漏 计 时</div>
+    <div class="timer-big" id="timer-disp">05:00</div>
+    <div class="timer-presets">
+      <button class="btn-ghost" onclick="setTimer(3)">3 分钟</button>
+      <button class="btn-ghost" onclick="setTimer(5)">5 分钟</button>
+      <button class="btn-ghost" onclick="setTimer(10)">10 分钟</button>
+    </div>
+    <div class="modal-foot">
+      <button class="btn-prime" id="timer-btn" onclick="toggleTimer()">开始</button>
+      <button class="btn-ghost" onclick="resetTimer()">重置</button>
+    </div>
+  </div>
+</div>
+
+<!-- AI AWARD -->
+<div class="overlay" id="ov-ai" onclick="bg_close(event,'ai')">
+  <div class="modal modal-wide">
+    <button class="modal-close" onclick="close_modal('ai')">✕</button>
+    <div class="modal-title">循循代拟 · 光笺文案</div>
+    <label class="field-lbl">灯芯姓名</label>
+    <input class="field-input" id="ai-name" placeholder="请输入学生姓名"/>
+    <label class="field-lbl">关键词（逗号分隔）</label>
+    <input class="field-input" id="ai-kw" placeholder="如：活泼好动，数学进步，书写待加强"/>
+    <div class="ai-result" id="ai-result"></div>
+    <div class="modal-foot">
+      <button class="btn-prime" onclick="genAward()">✦ 循循生成</button>
+      <button class="btn-ghost" onclick="close_modal('ai')">关闭</button>
+    </div>
+  </div>
+</div>
+
+<!-- QUIZ -->
+<div class="overlay" id="ov-quiz" onclick="bg_close(event,'quiz')">
+  <div class="modal">
+    <button class="modal-close" onclick="close_modal('quiz');resetQuiz()">✕</button>
+    <div class="modal-title">抢 答 台</div>
+    <div class="quiz-state-big" id="quiz-big">待机中</div>
+    <div class="quiz-sub" id="quiz-sub">开启抢答，第一个举手的同学获得机会</div>
+    <div class="modal-foot">
+      <button class="btn-prime" id="quiz-btn" onclick="toggleQuiz()">开启抢答</button>
+      <button class="btn-ghost" onclick="close_modal('quiz');resetQuiz()">关闭</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ===== DATA =====
+const STUDENTS = [
+  {n:'王晓明', p:127, c:'#C4883E', bg:'rgba(196,136,62,0.12)'},
+  {n:'陈雨桐', p:114, c:'#7A9E7E', bg:'rgba(122,158,126,0.12)'},
+  {n:'李思远', p:98,  c:'#C4716A', bg:'rgba(196,113,106,0.12)'},
+  {n:'张怡然', p:95,  c:'#9B8BC4', bg:'rgba(155,139,196,0.12)'},
+  {n:'刘梦琪', p:88,  c:'#C4A03E', bg:'rgba(196,160,62,0.12)'},
+  {n:'赵子涵', p:76,  c:'#C4883E', bg:'rgba(196,136,62,0.12)'},
+  {n:'林晓宇', p:72,  c:'#7A9E7E', bg:'rgba(122,158,126,0.12)'},
+  {n:'黄思琪', p:65,  c:'#C4716A', bg:'rgba(196,113,106,0.12)'},
+  {n:'周文浩', p:61,  c:'#9B8BC4', bg:'rgba(155,139,196,0.12)'},
+  {n:'吴雅婷', p:58,  c:'#C4883E', bg:'rgba(196,136,62,0.12)'},
+  {n:'孙博文', p:54,  c:'#7A9E7E', bg:'rgba(122,158,126,0.12)'},
+  {n:'杨晨曦', p:49,  c:'#C4A03E', bg:'rgba(196,160,62,0.12)'},
+];
+
+const AWARDS = [
+  {n:'晨光学者', t:'学业之光', i:'📖', g:'linear-gradient(135deg,#FFF8E8,#FFF0CC)'},
+  {n:'进步之星', t:'进步之光', i:'⭐', g:'linear-gradient(135deg,#FFF0E8,#FFE4D0)'},
+  {n:'善良之心', t:'品德之光', i:'🌸', g:'linear-gradient(135deg,#F8F0FF,#EDE0FF)'},
+  {n:'特长之光', t:'特长之光', i:'🎨', g:'linear-gradient(135deg,#E8F8F0,#D4F0E4)'},
+  {n:'书香少年', t:'学业之光', i:'📚', g:'linear-gradient(135deg,#FFF8E0,#FFEDBC)'},
+  {n:'班级之光', t:'品德之光', i:'✨', g:'linear-gradient(135deg,#FFFFF0,#F4FFD8)'},
+];
+
+// ===== TABS =====
+const PAGE_META = {
+  dashboard: ['灯火总览','三年二班 · 本学期'],
+  students:  ['灯芯录','42 位灯芯 · 星芒排行'],
+  awards:    ['光笺坊','模板库 · 循循代拟'],
+  tools:     ['光器箱','课堂小工具'],
+  chat:      ['问询循循','AI 助手 · 循循'],
+};
+
+function go(tab, el) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('p-' + tab).classList.add('active');
+  if(el) el.classList.add('active');
+  const [t, c] = PAGE_META[tab] || ['',''];
+  document.getElementById('pg-title').textContent = t;
+  document.getElementById('pg-crumb').textContent = c;
+}
+
+// ===== RENDER STUDENTS =====
+function renderStudents(list) {
+  document.getElementById('stu-grid').innerHTML = (list || STUDENTS).map(s => `
+    <div class="stu-card">
+      <div class="stu-ava" style="background:${s.bg};color:${s.c}">${s.n[0]}</div>
+      <div class="stu-name">${s.n}</div>
+      <div class="stu-pts" id="pts-${s.n}">${s.p}</div>
+      <div class="stu-lbl">星 芒</div>
+      <button class="stu-btn" onclick="addPts('${s.n}')">＋ 赐予星芒</button>
+    </div>`).join('');
+}
+
+function filterStudents(v) {
+  renderStudents(v ? STUDENTS.filter(s => s.n.includes(v)) : STUDENTS);
+}
+
+// ===== RENDER AWARDS =====
+function renderAwards() {
+  document.getElementById('award-grid').innerHTML = AWARDS.map(a => `
+    <div class="award-card">
+      <div class="award-face" style="background:${a.g}">${a.i}</div>
+      <div class="award-info">
+        <div class="award-name">${a.n}</div>
+        <div class="award-tag">${a.t}</div>
+      </div>
+    </div>`).join('');
+}
+
+function catClick(el) {
+  document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('on'));
+  el.classList.add('on');
+}
+
+renderStudents();
+renderAwards();
+
+// ===== MODAL =====
+function open_modal(id) { document.getElementById('ov-' + id).classList.add('show'); }
+function close_modal(id) { document.getElementById('ov-' + id).classList.remove('show'); }
+function bg_close(e, id) { if(e.target === e.currentTarget) close_modal(id); }
+
+// ===== STAR FALL =====
+let sfT = null;
+function doStarfall() {
+  const el = document.getElementById('sf-name');
+  const sub = document.getElementById('sf-sub');
+  el.classList.add('sf-spinning');
+  clearInterval(sfT); let i = 0;
+  sfT = setInterval(() => {
+    el.textContent = STUDENTS[Math.floor(Math.random()*STUDENTS.length)].n;
+    if(++i > 20) {
+      clearInterval(sfT);
+      el.classList.remove('sf-spinning');
+      const w = STUDENTS[Math.floor(Math.random()*STUDENTS.length)].n;
+      el.textContent = w;
+      sub.textContent = `✦ 星光落在了 ${w} 身上`;
+    }
+  }, 80);
+}
+
+// ===== TIMER =====
+let timerSec=300, timerOn=false, timerT=null;
+function setTimer(m){ timerSec=m*60; if(timerOn){clearInterval(timerT);timerOn=false;document.getElementById('timer-btn').textContent='开始';} updTimer(); }
+function updTimer(){ const m=String(Math.floor(timerSec/60)).padStart(2,'0'),s=String(timerSec%60).padStart(2,'0'); document.getElementById('timer-disp').textContent=`${m}:${s}`; }
+function toggleTimer(){
+  const btn=document.getElementById('timer-btn');
+  if(timerOn){ clearInterval(timerT);timerOn=false;btn.textContent='继续'; }
+  else { timerOn=true;btn.textContent='暂停'; timerT=setInterval(()=>{ timerSec--; updTimer(); if(timerSec<=0){clearInterval(timerT);timerOn=false;btn.textContent='开始';document.getElementById('timer-disp').textContent='时光已尽 ✦';} },1000); }
+}
+function resetTimer(){ clearInterval(timerT);timerOn=false;timerSec=300;updTimer();document.getElementById('timer-btn').textContent='开始'; }
+
+// ===== QUIZ =====
+let quizOn=false, quizT=null;
+function toggleQuiz(){
+  const btn=document.getElementById('quiz-btn'),big=document.getElementById('quiz-big'),sub=document.getElementById('quiz-sub');
+  if(!quizOn){
+    quizOn=true;btn.textContent='重置';big.textContent='抢答中…';big.style.color='var(--rose)';sub.textContent='第一个举手的同学获得机会！';
+    quizT=setTimeout(()=>{ const w=STUDENTS[Math.floor(Math.random()*STUDENTS.length)].n; big.textContent=w; big.style.color='var(--gold)'; sub.textContent=`✦ ${w} 最先举手！`; },1800);
+  } else resetQuiz();
+}
+function resetQuiz(){ quizOn=false;clearTimeout(quizT); const big=document.getElementById('quiz-big'),sub=document.getElementById('quiz-sub'),btn=document.getElementById('quiz-btn'); big.textContent='待机中';big.style.color='var(--text)';sub.textContent='开启抢答，第一个举手的同学获得机会';btn.textContent='开启抢答'; }
+
+// ===== ADD POINTS =====
+function addPts(name) {
+  const s = STUDENTS.find(x=>x.n===name); if(!s) return;
+  s.p += 5; renderStudents();
+  toast(`✦ ${name} 获得 +5 星芒`);
+}
+function quickPoints() { toast('✦ 请先在灯芯录中选择同学'); go('students', document.querySelector('[data-tab=students]')); }
+
+// ===== AI AWARD =====
+const AI_TEMPLATES = [
+  '{n}同学在本学期展现出令人欣喜的成长。{k}，这份认真与坚持，是你最美好的光芒。愿你继续游于艺、志于道，在每一个清晨都比昨天更好地发光。',
+  '亲爱的{n}，老师看见了你每一次努力的身影。{k}。你就像班级里一盏温柔的灯火，照亮自己，也温暖身边的人。加油，你是最棒的！',
+  '{n}同学，你的{k}让老师深感欣慰。学海无涯，你已迈出了最重要的一步。希望新学期的你，依然保持这份真诚与努力，绽放属于你的微光。',
+];
+function genAward(){
+  const name=document.getElementById('ai-name').value||'同学';
+  const kw=document.getElementById('ai-kw').value||'认真学习、积极参与';
+  const r=document.getElementById('ai-result');
+  r.style.display='block'; r.textContent='循循正在思索中…';
+  setTimeout(()=>{ r.textContent=AI_TEMPLATES[Math.floor(Math.random()*3)].replace(/{n}/g,name).replace(/{k}/g,kw); },1100);
+}
+
+// ===== CHAT =====
+const REPLIES = {
+  '评语': '好的，林老师。请告诉我学生的姓名与 2-4 个关键词，我来生成三条供你选择。\n\n例如："王晓明，活泼好动，数学进步很大，书写待加强"，我会给你生成温暖而有针对性的评语版本。',
+  '游戏': '为你推荐一个 5 分钟的课堂游戏——「星落传声」：\n\n将班级分为 4 组，每组传递一个关键词，最后一位同学用这个词造句。答对的组获得 +2 星芒，自动计入灯芯录。\n\n需要我调整人数或规则，或者生成其他主题的游戏方案吗？',
+  '月报': '本月三年二班共积累 1,284 枚星芒，较上月增长 23%。\n\n✦ 前三名：王晓明 127 枚、陈雨桐 114 枚、李思远 98 枚\n✦ 班级整体参与度较高，小暖顺利晋升至「微光」阶段\n✦ 建议：本月可重点关注积分较低的 5 位灯芯，给予更多课堂鼓励\n\n需要我导出完整版月报吗？',
+  '寄语': '为你拟一段儿童节班级寄语：\n\n"三年二班的每一位同学，你们是这个班级最温柔的光。今天是你们的节日，也是老师最想感谢你们的一天——感谢你们每一次举手、每一次微笑、每一次帮助同学。愿你们永远保持这份纯真，游于艺，志于道。祝儿童节快乐。"\n\n需要调整语气或加入班级专属内容吗？',
+  '奖状': '光笺坊里现有 6 款模板：晨光学者、进步之星、善良之心、特长之光、书香少年、班级之光。\n\n也可以点击「循循代拟」，告诉我学生姓名和关键词，我来生成个性化颁奖词。',
+};
+function getReply(msg) {
+  for(const [k,v] of Object.entries(REPLIES)) if(msg.includes(k)) return v;
+  return `收到，林老师。关于"${msg.slice(0,12)}${msg.length>12?'…':''}"，我需要多了解一些背景。\n\n可以告诉我是哪位同学，或者具体的课堂场景吗？我来帮你想一个方案。`;
+}
+function sendChat(){
+  const inp=document.getElementById('chat-inp');
+  const msg=inp.value.trim(); if(!msg) return;
+  appendMsg(msg,'usr'); inp.value='';
+  appendTyping();
+  setTimeout(()=>{ removeTyping(); appendMsg(getReply(msg),'ai'); },900);
+}
+function suggest(txt){ document.getElementById('chat-inp').value=txt; sendChat(); }
+function chatEnter(e){ if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendChat();} }
+
+function appendMsg(txt, who){
+  const box=document.getElementById('chat-msgs');
+  const ava = who==='ai'
+    ? `<div class="msg-ava ai-ava"><svg width="18" height="18" viewBox="0 0 62 68" fill="none"><circle cx="31" cy="35" r="17" fill="#F5E6C8"/><ellipse cx="20" cy="20" rx="6" ry="9" fill="#F5E6C8"/><ellipse cx="42" cy="20" rx="6" ry="9" fill="#F5E6C8"/><path d="M25 33 Q28 30 31 33" stroke="#3D2417" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M31 33 Q34 30 37 33" stroke="#3D2417" stroke-width="2" stroke-linecap="round" fill="none"/></svg></div>`
+    : `<div class="msg-ava usr-ava">林</div>`;
+  box.innerHTML += `<div class="msg ${who}">${ava}<div class="msg-bub">${txt.replace(/\n/g,'<br>')}</div></div>`;
+  box.scrollTop = box.scrollHeight;
+}
+function appendTyping(){
+  document.getElementById('chat-msgs').innerHTML += `<div class="msg ai" id="typing-indicator"><div class="msg-ava ai-ava"><svg width="18" height="18" viewBox="0 0 62 68" fill="none"><circle cx="31" cy="35" r="17" fill="#F5E6C8"/><ellipse cx="20" cy="20" rx="6" ry="9" fill="#F5E6C8"/><ellipse cx="42" cy="20" rx="6" ry="9" fill="#F5E6C8"/></svg></div><div class="msg-bub"><span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span></div></div>`;
+  document.getElementById('chat-msgs').scrollTop = 99999;
+}
+function removeTyping(){ document.getElementById('typing-indicator')?.remove(); }
+
+// ===== TOAST =====
+function toast(msg){
+  const el=document.createElement('div');
+  el.className='toast'; el.textContent=msg;
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(),2200);
+}
+
+// ===== STAGGER NAV =====
+document.querySelectorAll('.nav-item').forEach((el,i)=>{
+  el.style.opacity='0'; el.style.transform='translateX(-10px)';
+  setTimeout(()=>{ el.style.transition='opacity 0.3s ease, transform 0.3s ease, background 0.18s, color 0.18s, border-color 0.18s'; el.style.opacity='1'; el.style.transform='translateX(0)'; }, 80+i*55);
+});
+</script>
+</body>
+</html>

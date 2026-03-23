@@ -12,7 +12,7 @@ See: .planning/PROJECT.md (updated 2026-03-23)
 Phase: 1 of 5 (Platform Foundation & Class Setup)
 Plan: 0 of 3 in current phase
 Status: Ready to plan
-Last activity: 2026-03-23 - Roadmap and traceability initialized
+Last activity: 2026-03-23 - Synced planning artifacts with README blueprint
 
 Progress: [-----] 0%
 
@@ -46,7 +46,8 @@ Progress: [-----] 0%
 Decisions are logged in PROJECT.md Key Decisions table.
 Recent decisions affecting current work:
 
-- Phase 0: v1 采用 5 阶段交付路径（基础 -> 激励 -> AI -> 课堂互动 -> 上线加固）
+- Phase 0: v1 采用 5 阶段交付路径（基础 -> 激励 -> AI -> 工具与周报 -> 上线加固）
+- Phase 0: 品牌命名“游艺”，AI 助手命名“循循”
 
 ### Pending Todos
 
@@ -59,5 +60,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-03-23
-Stopped at: Completed project initialization artifacts and roadmap mapping
+Stopped at: Completed README-aligned project initialization artifacts
 Resume file: None
